@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#f57945">
   <meta name="description" content="Find a fresh angle for your next essay, conversation, presentation, or creative project. A thoughtful random topic generator.">
   <title>Topic Studio — Skip the blank page.</title>
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=6">
   <script src="speaking-notes.js?v=4" defer></script>
-  <script src="app.js?v=4" defer></script>
+  <script src="app.js?v=6" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to generator</a>
@@ -80,6 +80,20 @@
     <section class="inspiration" aria-labelledby="inspiration-heading"><div><p class="eyebrow">CHANGE YOUR POINT OF VIEW</p><h2 id="inspiration-heading">Try another territory.</h2></div><div class="inspiration-links"><button data-preset="Technology">Rethink the everyday <span aria-hidden="true">↗</span></button><button data-preset="Science">Question what you know <span aria-hidden="true">↗</span></button><button data-preset="Arts & culture">See another perspective <span aria-hidden="true">↗</span></button></div></section>
   </main>
   <footer class="site-footer"><span>Built for the moment before the idea.</span><span>TOPIC STUDIO <span class="footer-separator">/</span> LESS SCROLLING. MORE STARTING.</span></footer>
+
+  <button type="button" class="chat-toggle" id="chat-toggle" popovertarget="chat-panel" aria-label="Discuss this topic" title="Discuss this topic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 4h16v12H11l-5 4v-4H4z"/><path d="M8 8.5h8M8 11.5h5"/></svg></button>
+  <section class="chat" id="chat-panel" popover aria-labelledby="chat-title">
+    <div class="dialog-heading"><p class="eyebrow" id="chat-title">DISCUSS THIS TOPIC</p><button type="button" class="text-button" popovertarget="chat-panel" popovertargetaction="hide" aria-label="Close chat">Close</button></div>
+    <h2 id="chat-topic"></h2>
+    <div id="chat-log" class="chat-log" role="log" aria-label="Chat messages" tabindex="0" hidden></div>
+    <form id="chat-form">
+      <label for="chat-input">Your message</label>
+      <div class="chat-row"><input id="chat-input" type="text" maxlength="1000" autocomplete="off" autofocus required placeholder="e.g. What might my class ask?" aria-describedby="chat-hint"><button type="submit" class="primary-button" id="chat-send">Send</button></div>
+      <p class="field-hint" id="chat-hint">Connect Gemini or DeepSeek to chat about this topic.</p>
+      <button type="button" class="outline-button" id="chat-connect">Connect AI</button>
+    </form>
+    <p id="chat-status" class="feedback" role="status" aria-live="polite"></p>
+  </section>
 
   <dialog id="settings-dialog" aria-labelledby="settings-title">
     <div class="dialog-heading"><p class="eyebrow">YOUR CONNECTION</p><button class="text-button" data-close="settings-dialog" aria-label="Close connection settings">Close</button></div>

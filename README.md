@@ -29,6 +29,7 @@ The key is held in JavaScript memory only and cleared on refresh or disconnect. 
 - Seven category choices, including random across all categories.
 - AI-generated topic plus plain-language explanation, three substantive talking points, everyday example, opening, and closing.
 - Purpose and depth work in both modes; custom interests use the connected provider.
+- Chat icon that opens a discussion of the current topic with the connected provider.
 - Explicit offline mode with 18 curated topics, avoiding repeats until a category's library is exhausted. Purpose and depth adapt the offline starting prompts immediately; library titles stay curated.
 - Browser-local saved topics (up to 100), reopening and removal.
 - Copy topic, keyboard-accessible dialogs, visible focus, responsive layout, and reduced-motion support.
@@ -72,3 +73,11 @@ Presentation is now the default format. Every newly generated topic includes a s
 Both providers generate the topic and guide in one request, with a 4096-token output limit and no follow-up call or automatic retry. AI results missing a valid guide are rejected without replacing the previous result. All 18 offline topics have topic-specific prepared notes; no provider request is needed. Offline format/depth selections adapt exploration questions, while the prepared speaking notes remain fixed and beginner-friendly.
 
 Existing library saves receive their corresponding prepared notes when loaded. Older AI saves without guides remain accessible; connect a provider and click **Prepare speaking notes** to request a complete guide for the same title and category, then **Update saved topic** to retain it. No generic speech is substituted for an unrelated old topic.
+
+## Chat about a topic
+
+Connect Gemini or DeepSeek, then click the chat icon in the bottom-right corner. Each message sends one request containing the current topic, its speaking notes, and up to 19 recent messages, so follow-up questions work. The coach is instructed to discuss only the current topic, speaking about it, and using this app, and to decline anything else. This is an instruction to the AI model, not a hard filter. Chat shares the 35-second timeout and five-second minimum interval with topic generation, and has no automatic retries. A failed message returns to the input box.
+
+The conversation is held in page memory only. It clears on refresh or when a different topic opens, and it is not included in saved topics. Chat is unavailable in offline mode.
+
+Run the chat check with `node chat.test.js` (Node.js 18 or newer).
